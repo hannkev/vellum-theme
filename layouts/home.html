@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{ $p := index hugo.Data.profile .Lang }}{{ $en := eq .Lang "en" }}{{ $root := site.Home.RelPermalink }}
+<main id="landing">
+<section id="home">
+<div class="scene"><img src="{{ site.Params.wallpaper | relURL }}" alt="" fetchpriority="high"></div>
+<div class="hero wrap">
+<h1><span class="han">{{ site.Params.namezh }}</span><span class="latin">{{ site.Params.nameen }}</span></h1>
+{{ if or $p.org $p.major }}<div class="aff">{{ partial "contact-icon.html" "school" }}{{ with $p.org }}<span title="{{ . }}">{{ $p.orgShort | default . }}</span>{{ end }}{{ if and $p.org $p.major }}<b></b>{{ end }}{{ with $p.major }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
+<div class="bio">{{ range $p.tagline }}<p>{{ . }}</p>{{ end }}</div>
+<div class="actions">
+<a class="pill primary" href="#writing"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6m-6 4h5"/></svg>{{ if $en }}Writing{{ else }}读文章{{ end }}</a>
+<a class="pill" href="{{ $root }}academic/">{{ if $en }}Academic profile{{ else }}学术主页{{ end }}</a>
+{{ with site.Params.github }}<a class="pill" href="{{ . }}" target="_blank" rel="noopener">{{ partial "github.html" . }}GitHub</a>{{ end }}
+{{ partial "source-repo.html" (dict "hero" true "en" $en) }}
+</div></div>
+<div class="dock wrap"><a class="scroll-cue" href="#writing" aria-label="{{ if $en }}Scroll down{{ else }}向下浏览{{ end }}"><svg viewBox="0 0 64 16"><path d="M2 2 32 13 62 2"/></svg></a></div>
+</section>
+<div id="paper">
+<section id="writing" class="block reveal" data-list data-size="{{ site.Params.homecount }}">
+<div class="sectionHead"><h2>{{ if $en }}Writing{{ else }}文章{{ end }}</h2>{{ partial "filters.html" . }}</div>
+<div class="stack"><div id="rows" class="front-rows" data-feed>{{ range first site.Params.homecount (partial "posts.html" .) }}{{ partial "row.html" . }}{{ end }}</div></div>
+<div class="archive-link">{{ if where site.RegularPages "Section" "series" }}<a href="{{ $root }}series/">{{ if $en }}Series{{ else }}专题系列{{ end }}</a>{{ end }}<a data-all href="{{ $root }}posts/">{{ if $en }}All writing{{ else }}全部文章{{ end }} →</a></div></section>
+<section id="projects" class="block projects reveal"><div class="sectionHead"><h2>{{ if $en }}Projects{{ else }}项目{{ end }}</h2></div>
+{{ range $p.projects }}<a class="item" href="{{ if hasPrefix .url "https://" }}{{ .url }}{{ else }}{{ $root }}{{ .url }}{{ end }}"><small>{{ .kind }}</small><div><span>{{ .name }}</span><small>{{ .description }}</small></div></a>{{ end }}</section>
+<section id="about" class="block about reveal"><h2>{{ if $en }}About me{{ else }}关于我{{ end }}</h2><div><p>{{ $p.about }}</p>
+<div class="links"><a href="{{ $root }}academic/">{{ if $en }}Academic profile{{ else }}学术主页{{ end }}</a>{{ with site.Params.github }}<a href="{{ . }}">GitHub</a>{{ end }}{{ with site.Params.email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}</div></div></section>
+</div></main>{{ end }}

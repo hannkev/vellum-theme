@@ -1,0 +1,3 @@
+{{- with site.Params.sourceRepo -}}
+  <a class="source-repo outbound{{ if $.hero }} pill{{ end }}" href="{{ . }}"><span>GitHub<span class="source-label"> {{ if $.en }}source{{ else }}源码{{ end }}</span></span></a>
+{{- end -}}

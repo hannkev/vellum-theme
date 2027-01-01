@@ -1,0 +1,18 @@
+{{ define "main" }}{{ $en := eq .Lang "en" }}{{ $p := .Params }}{{ $profile := index hugo.Data.profile .Lang }}
+<main id="detail"><div class="scholar wrap"><aside class="identity">
+{{ with site.Params.photo }}<img class="monogram" src="{{ . | relURL }}" alt="">{{ else }}<div class="monogram" aria-hidden="true">{{ site.Params.initials }}<svg viewBox="0 0 200 90">{{ range seq 1 8 }}<path d="M-6 {{ add 18 (mul 7 .) }} q45 -24 93 -3 t125 -5" opacity=".5"/>{{ end }}</svg></div>{{ end }}
+<h1>{{ if $en }}{{ site.Params.nameen }} <small>{{ site.Params.namezh }}</small>{{ else }}{{ site.Params.namezh }} <small>{{ site.Params.nameen }}</small>{{ end }}</h1>
+<div class="contact-list">
+  {{ with $profile.location }}<span>{{ partial "contact-icon.html" "location" }}{{ . }}</span>{{ end }}
+  {{ with $profile.org }}<span>{{ partial "contact-icon.html" "school" }}{{ . }}</span>{{ end }}
+  {{ with $profile.major }}<span>{{ partial "contact-icon.html" "major" }}{{ . }}</span>{{ end }}
+  {{ range $p.education }}<span>{{ partial "contact-icon.html" "degree" }}{{ . }}</span>{{ end }}
+  {{ with site.Params.email }}<a href="mailto:{{ . }}">{{ partial "contact-icon.html" "email" }}{{ . }}</a>{{ end }}
+</div>
+<div class="connections">{{ with site.Params.github }}<a href="{{ . }}" target="_blank" rel="noopener">GitHub</a>{{ end }}
+{{ if and site.Params.cv (fileExists (printf "static/%s" site.Params.cv)) }}<a href="{{ site.Params.cv | relURL }}" download>CV · PDF ↓</a>{{ else }}<span aria-disabled="true" class="cv-pending" title="{{ if $en }}Not yet available{{ else }}暂未上传{{ end }}">CV · PDF</span>{{ end }}</div></aside>
+<div class="research"><section><h2>{{ if $en }}Research interests{{ else }}研究兴趣{{ end }}</h2>{{ with $p.interests }}<p>{{ . }}</p>{{ else }}<p class="pending">{{ if $en }}To be added{{ else }}待补充{{ end }}</p>{{ end }}</section>
+<section><h2>{{ if $en }}Research projects{{ else }}研究项目{{ end }}</h2>
+{{ range $p.projects }}<div class="study{{ if not .figure }} text-only{{ end }}">{{ if .figure }}<div class="diagram">{{ partial (printf "%s.html" .figure) . }}</div>{{ end }}<div><h3>{{ .title }}</h3><p>{{ .description }}</p></div></div>{{ else }}<p class="pending">{{ if $en }}To be added{{ else }}待补充{{ end }}</p>{{ end }}</section>
+{{ with $p.teaching }}<section><h2>{{ if $en }}Teaching{{ else }}教学{{ end }}</h2><h3>{{ .title }}</h3><p>{{ .description }}</p></section>{{ end }}
+{{ .Content }}</div></div></main>{{ end }}

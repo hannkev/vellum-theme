@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 412" width="720" height="412" role="img" aria-labelledby="title desc">
+  <title id="title">Reading this week</title>
+  <desc id="desc">345 minutes of reading in all. Saturday led with 55 minutes in print and 20 on screen.</desc>
+  <defs>
+    <linearGradient id="print" x2="0" y2="1"><stop stop-color="#4989cb"/><stop offset="1" stop-color="#2765a9"/></linearGradient>
+    <linearGradient id="digital" x2="0" y2="1"><stop stop-color="#70cebf"/><stop offset="1" stop-color="#51bbaf"/></linearGradient>
+    <style>
+      text{font:22px 'Segoe UI','Microsoft YaHei',sans-serif;fill:#476078;font-variant-numeric:tabular-nums}
+      .value,.heading{font-weight:600;fill:#17344f}.heading{font-size:26px}.value{paint-order:stroke;stroke:#f4f8fb;stroke-width:6px}
+      @media(prefers-color-scheme:dark){text{fill:#b6cbe0}.value,.heading{fill:#eef6ff}.value{stroke:#112232}}
+    </style>
+  </defs>
+  <text x="32" y="49" class="heading">Reading this week</text>
+  <text x="32" y="82">345 minutes in total</text>
+  <rect x="470" y="36" width="16" height="16" rx="4" fill="#3878bb"/>
+  <text x="495" y="51">Print</text>
+  <rect x="575" y="36" width="16" height="16" rx="4" fill="#51bbaf"/>
+  <text x="600" y="51">Digital</text>
+  <path d="M74 350H690" stroke="#91a9bd" stroke-opacity=".68"/><text text-anchor="end" x="57" y="357">0</text>
+  <path d="M74 290H690" stroke="#91a9bd" stroke-opacity=".38" stroke-dasharray="4 5"/><text text-anchor="end" x="57" y="297">20</text>
+  <path d="M74 230H690" stroke="#91a9bd" stroke-opacity=".38" stroke-dasharray="4 5"/><text text-anchor="end" x="57" y="237">40</text>
+  <path d="M74 170H690" stroke="#91a9bd" stroke-opacity=".38" stroke-dasharray="4 5"/><text text-anchor="end" x="57" y="177">60</text>
+  <path d="M74 110H690" stroke="#91a9bd" stroke-opacity=".38" stroke-dasharray="4 5"/><text text-anchor="end" x="57" y="117">80</text>
+  <g transform="translate(118,0)" text-anchor="middle">
+    <rect x="-22" y="276" width="44" height="74" rx="3" fill="url(#print)"/>
+    <path d="M-22 274 V254 q0 -9 9 -9 h26 q9 0 9 9 V274 Z" fill="url(#digital)"/>
+    <text y="235" class="value">35</text>
+    <text y="387">Mon</text>
+  </g>
+  <g transform="translate(206,0)" text-anchor="middle">
+    <rect x="-22" y="306" width="44" height="44" rx="3" fill="url(#print)"/>
+    <path d="M-22 304 V224 q0 -9 9 -9 h26 q9 0 9 9 V304 Z" fill="url(#digital)"/>
+    <text y="205" class="value">45</text>
+    <text y="387">Tue</text>
+  </g>
+  <g transform="translate(294,0)" text-anchor="middle">
+    <rect x="-22" y="261" width="44" height="89" rx="3" fill="url(#print)"/>
+    <path d="M-22 259 V239 q0 -9 9 -9 h26 q9 0 9 9 V259 Z" fill="url(#digital)"/>
+    <text y="220" class="value">40</text>
+    <text y="387">Wed</text>
+  </g>
+  <g transform="translate(382,0)" text-anchor="middle">
+    <rect x="-22" y="291" width="44" height="59" rx="3" fill="url(#print)"/>
+    <path d="M-22 289 V269 q0 -9 9 -9 h26 q9 0 9 9 V289 Z" fill="url(#digital)"/>
+    <text y="250" class="value">30</text>
+    <text y="387">Thu</text>
+  </g>
+  <g transform="translate(470,0)" text-anchor="middle">
+    <rect x="-22" y="246" width="44" height="104" rx="3" fill="url(#print)"/>
+    <path d="M-22 244 V194 q0 -9 9 -9 h26 q9 0 9 9 V244 Z" fill="url(#digital)"/>
+    <text y="175" class="value">55</text>
+    <text y="387">Fri</text>
+  </g>
+  <g transform="translate(558,0)" text-anchor="middle">
+    <rect x="-22" y="186" width="44" height="164" rx="3" fill="url(#print)"/>
+    <path d="M-22 184 V134 q0 -9 9 -9 h26 q9 0 9 9 V184 Z" fill="url(#digital)"/>
+    <text y="115" class="value">75</text>
+    <text y="387">Sat</text>
+  </g>
+  <g transform="translate(646,0)" text-anchor="middle">
+    <rect x="-22" y="216" width="44" height="134" rx="3" fill="url(#print)"/>
+    <path d="M-22 214 V164 q0 -9 9 -9 h26 q9 0 9 9 V214 Z" fill="url(#digital)"/>
+    <text y="145" class="value">65</text>
+    <text y="387">Sun</text>
+  </g>
+</svg>

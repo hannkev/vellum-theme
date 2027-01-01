@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{ $en := eq .Lang "en" }}
+<main id="detail">
+<article class="reader subscription">
+  <div class="trail"><a href="{{ site.Home.RelPermalink }}posts/">← {{ if $en }}All writing{{ else }}全部文章{{ end }}</a></div>
+  <h1>{{ .Title }}</h1>
+  <section class="prose">
+    <p>{{ if $en }}With RSS, new posts from the sites you follow appear together in your reader. You don’t need an account here or an email subscription.{{ else }}RSS 阅读器能把不同博客的新文章收在一起。订阅本站无需注册或留下邮箱。{{ end }}</p>
+    <p>{{ if $en }}Copy a link below and add it to your reader. In <a href="https://www.inoreader.com/">Inoreader</a>, choose <b>Add feed</b>, paste the link and select <b>Follow</b>.{{ else }}复制下方地址，添加到你常用的阅读器。以网页版 <a href="https://www.inoreader.com/">Inoreader</a> 为例，点「Add feed」，粘贴地址，选择「Follow」即可。{{ end }}</p>
+    {{ range hugo.Sites }}
+      <div class="feed-box">
+        <div class="feed-tools">
+          <a href="{{ .Home.RelPermalink }}index.xml" type="application/rss+xml">RSS · {{ .Language.Label }}</a>
+          <button type="button" data-copy-feed>{{ if $en }}Copy link{{ else }}复制地址{{ end }}</button>
+        </div>
+        <input readonly value="{{ .Home.Permalink }}index.xml" aria-label="RSS · {{ .Language.Label }}">
+      </div>
+    {{ end }}
+  </section>
+</article>
+</main>
+{{ end }}

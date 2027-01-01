@@ -1,0 +1,6 @@
+{{ $en := eq .Lang "en" }}{{ $root := site.Home.RelPermalink }}
+<a href="{{ $root }}#home">{{ if $en }}Home{{ else }}首页{{ end }}</a>
+<a href="{{ $root }}#writing">{{ if $en }}Writing{{ else }}文章{{ end }}</a>
+<a href="{{ $root }}#projects">{{ if $en }}Projects{{ else }}项目{{ end }}</a>
+<a href="{{ $root }}#about">{{ if $en }}About{{ else }}关于{{ end }}</a>
+<a href="{{ $root }}academic/">{{ if $en }}Academic{{ else }}学术{{ end }}</a>

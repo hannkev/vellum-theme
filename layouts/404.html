@@ -1,0 +1,9 @@
+{{ define "main" }}
+{{ $en := eq .Lang "en" }}
+<main id="detail"><div class="reader archive">
+  <h1>404</h1>
+  <p>{{ if $en }}This page could not be found.{{ else }}没有找到这一页。{{ end }}</p>
+  <div class="trail"><a href="{{ site.Home.RelPermalink }}">← {{ if $en }}Home{{ else }}返回首页{{ end }}</a>
+  <a href="{{ site.Home.RelPermalink }}posts/">{{ if $en }}All writing{{ else }}全部文章{{ end }} →</a></div>
+</div></main>
+{{ end }}

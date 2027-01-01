@@ -1,0 +1,8 @@
+/public/
+/resources/_gen/
+/.hugo_build.lock
+/.cache/
+/.tools/
+.DS_Store
+Thumbs.db
+*.log

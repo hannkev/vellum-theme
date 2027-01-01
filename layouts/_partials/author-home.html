@@ -1,0 +1,4 @@
+{{- with site.Params.authorHome -}}
+  {{- $base := strings.TrimSuffix "/" . -}}
+  <a class="author-home outbound" href="{{ $base }}/{{ if $.en }}en/{{ end }}"{{ if $.en }} aria-label="Author’s site"{{ end }}>{{ if $.en }}<span>Author<span class="author-suffix">’s site</span></span>{{ else }}作者主页{{ end }}</a>
+{{- end -}}

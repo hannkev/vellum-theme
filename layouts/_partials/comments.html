@@ -1,0 +1,15 @@
+{{- $en := eq .Lang "en" -}}
+{{- $cfg := site.Params.giscus -}}
+{{- if and (eq .Section "posts") $cfg.enabled (ne .Params.comments false) -}}
+  {{- $ready := and $cfg.repo $cfg.repoid $cfg.category $cfg.categoryid -}}
+  {{- if and (not hugo.IsServer) hugo.IsProduction $ready }}
+  <section class="discussion" aria-label="{{ if $en }}Comments{{ else }}评论{{ end }}">
+    <h2>{{ if $en }}Comments{{ else }}评论{{ end }}</h2>
+      <div class="giscus" data-repo="{{ $cfg.repo }}" data-repo-id="{{ $cfg.repoid }}"
+        data-category="{{ $cfg.category }}" data-category-id="{{ $cfg.categoryid }}"
+        data-term="{{ .Params.discussionkey | default .File.ContentBaseName }}"
+        data-lang="{{ if $en }}en{{ else }}zh-CN{{ end }}"></div>
+      <a href="https://github.com/{{ $cfg.repo }}/discussions">{{ if $en }}View discussions on GitHub{{ else }}在 GitHub 查看讨论{{ end }}</a>
+  </section>
+  {{ end -}}
+{{ end -}}

@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{ $en := eq .Lang "en" }}{{ $root := site.Home.RelPermalink }}{{ $p := index hugo.Data.profile .Lang }}
+<main id="detail"><div class="reader archive" data-list data-size="{{ site.Params.perpage }}">
+<div class="trail"><a href="{{ $root }}#writing">← {{ if $en }}Recent writing{{ else }}首页文章{{ end }}</a>
+{{ if eq .Section "series" }}<a href="{{ $root }}posts/">{{ if $en }}All writing{{ else }}全部文章{{ end }}</a>{{ else }}<span data-count aria-live="polite"></span>{{ end }}</div>
+<h1>{{ .Title }}</h1>
+{{ if eq .Section "series" }}
+{{ range .RegularPages }}{{ $key := .File.ContentBaseName }}
+<a class="collection" href="{{ .RelPermalink }}"><div><h3>{{ .Title }}</h3><p>{{ .Description }}</p></div><span>{{ len (where site.RegularPages "Params.collection" $key) }} {{ if $en }}posts{{ else }}篇{{ end }}</span>→</a>{{ end }}
+{{ else }}
+{{ partial "filters.html" . }}
+<div class="stack"><div class="archive-body" data-feed>
+{{ $prev := "" }}{{ range partial "posts.html" . }}
+{{ $year := cond (eq .Params.sample true) (cond $en "Samples" "示例文章") (.Date.Format "2006") }}
+{{ if ne $year $prev }}<h2>{{ $year }}</h2>{{ $prev = $year }}{{ end }}
+<a class="archive-row" href="{{ .RelPermalink }}" data-type="{{ .Params.category }}" data-summary="{{ .Description }}" data-date="{{ if .Params.sample }}{{ if $en }}Sample{{ else }}示例{{ end }}{{ else }}{{ .Date.Format "2006.01.02" }}{{ end }}"><time{{ if not .Params.sample }} datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" title="{{ .Date.Format "2006-01-02 15:04 MST" }}"{{ end }}>{{ if .Params.sample }}{{ if $en }}Sample{{ else }}示例{{ end }}{{ else }}{{ .Date.Format "01.02" }}{{ end }}</time><span>{{ .Title }}</span><small>{{ index $p.categories .Params.category }}</small></a>{{ end }}
+</div></div><div class="pages" hidden></div>
+{{ end }}</div></main>{{ end }}

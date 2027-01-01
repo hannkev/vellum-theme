@@ -1,0 +1,23 @@
+{
+  "org": "示例大学",
+  "major": "示例专业",
+  "tagline": [
+    "欢迎来到 Vellum 的演示站。",
+    "选一篇示例，看看文章可以怎样排版。"
+  ],
+  "about": "Vellum 是一套为中英文写作设计的 Hugo 模板。这里可以放一段自我介绍，并附上常用链接。",
+  "projects": [
+    {
+      "kind": "专题",
+      "name": "样式示例",
+      "description": "标题与正文、图片与图表、数学公式、代码块。",
+      "url": "series/showcase/"
+    }
+  ],
+  "categories": {
+    "tech": "技术",
+    "study": "学习",
+    "journal": "随笔"
+  },
+  "location": "示例城市"
+}

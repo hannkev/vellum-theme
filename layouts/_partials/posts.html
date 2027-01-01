@@ -1,0 +1,9 @@
+{{- /* Use a language-independent key when two posts share a timestamp. */ -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $ordered := slice -}}
+{{- range $posts.GroupByDate "20060102150405" "desc" -}}
+  {{- range sort .Pages "File.ContentBaseName" "asc" -}}
+    {{- $ordered = $ordered | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $ordered -}}

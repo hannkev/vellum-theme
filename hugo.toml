@@ -1,0 +1,52 @@
+baseURL = "https://example.org/"
+defaultContentLanguage = "zh"
+defaultContentLanguageInSubdir = false
+disableKinds = ["taxonomy","term"]
+enableRobotsTXT = true
+[languages.zh]
+  contentDir = "content/zh"
+  locale = "zh-CN"
+  label = "中文"
+  weight = 1
+[languages.en]
+  contentDir = "content/en"
+  locale = "en"
+  label = "English"
+  weight = 2
+[outputs]
+  home = ["HTML","RSS","JSON"]
+  section = ["HTML"]
+[markup.highlight]
+  noClasses = false
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 6
+[params]
+  brand = "Vellum"
+  initials = "EX"
+  nameZh = "示例"
+  nameEn = "Example"
+  email = "hello@example.org"
+  github = ""
+  authorHome = ""
+  sourceRepo = ""
+  photo = ""
+  cv = "files/cv.pdf"
+  homeCount = 5
+  perPage = 10
+  wallpaper = "images/coast.svg"
+  credit = ""
+  source = ""
+
+[params.giscus]
+  enabled = false
+  repo = ""
+  repoID = ""
+  category = "Announcements"
+  categoryID = ""
+
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [["$$", "$$"]]
+    inline = [["\\(", "\\)"]]

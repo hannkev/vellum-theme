@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{ $en := eq .Lang "en" }}{{ $root := site.Home.RelPermalink }}{{ $p := index hugo.Data.profile .Lang }}
+<main id="detail">
+{{ if eq .Section "series" }}
+<div class="reader archive"><div class="trail"><a href="{{ $root }}series/">← {{ if $en }}Series{{ else }}专题系列{{ end }}</a></div>
+<h1>{{ .Title }}</h1><p>{{ .Description }}</p>{{ .Content }}
+{{ range sort (where (partial "posts.html" .) "Params.collection" .File.ContentBaseName) "Params.part" }}
+<a class="archive-row" href="{{ .RelPermalink }}"><time>{{ printf "%02d" (int .Params.part) }}</time><span>{{ .Title }}</span><small>{{ index $p.categories .Params.category }}</small></a>
+{{ end }}</div>
+{{ else }}
+<article class="reader">
+<div class="trail"><a href="{{ $root }}posts/">← {{ if $en }}All writing{{ else }}全部文章{{ end }}</a><span>{{ index $p.categories .Params.category }}</span></div>
+<h1>{{ .Title }}</h1>
+<div class="byline"><span>{{ if .Params.sample }}{{ if $en }}Sample article{{ else }}示例文章{{ end }}{{ else }}<time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" title="{{ .Date.Format "2006-01-02 15:04 MST" }}">{{ .Date.Format "2006.01.02 15:04" }}</time>{{ end }}</span><span>{{ if $en }}{{ .ReadingTime }} min read{{ else }}约 {{ .ReadingTime }} 分钟{{ end }}</span><button id="type" aria-pressed="false">{{ if $en }}Large text{{ else }}大字{{ end }}</button></div>
+{{ with .Params.collection }}
+{{ $s := site.GetPage (printf "/series/%s" .) }}
+{{ with $s }}<a class="series-ref" href="{{ .RelPermalink }}">{{ .Title }} · {{ $.Params.part }} / {{ len (where (partial "posts.html" .) "Params.collection" $.Params.collection) }}</a>{{ end }}
+{{ end }}
+{{ if findRE "<li>" .TableOfContents }}
+{{ $label := cond $en "Contents" "本文目录" }}
+<aside class="toc"><div><b>{{ $label }}</b>{{ replace .TableOfContents "TableOfContents" "toc-wide" | safeHTML }}</div></aside>
+<details><summary>{{ $label }}</summary>{{ .TableOfContents }}</details>
+{{ end }}
+<section class="prose{{ if .Params.numberEquations }} numbered{{ end }}">{{ .Content }}</section>
+{{ with .Params.collection }}
+{{ $series := sort (where (partial "posts.html" .) "Params.collection" .) "Params.part" }}
+{{ if gt (len $series) 1 }}
+<div class="article-tail"><div class="neighbours">
+{{ range $i, $item := $series }}{{ if eq $item.RelPermalink $.RelPermalink }}
+ {{ if gt $i 0 }}{{ with index $series (sub $i 1) }}<a class="prev" rel="prev" href="{{ .RelPermalink }}"><small>← {{ if $en }}Previous in series{{ else }}系列上一篇{{ end }}</small><span>{{ .Title }}</span></a>{{ end }}{{ end }}
+ {{ if lt (add $i 1) (len $series) }}{{ with index $series (add $i 1) }}<a class="next" rel="next" href="{{ .RelPermalink }}"><small>{{ if $en }}Next in series{{ else }}系列下一篇{{ end }} →</small><span>{{ .Title }}</span></a>{{ end }}{{ end }}
+{{ end }}{{ end }}</div></div>{{ end }}{{ end }}
+{{ partial "comments.html" . }}
+</article>{{ end }}</main>{{ end }}

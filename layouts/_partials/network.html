@@ -1,0 +1,18 @@
+<svg viewBox="0 0 160 106" role="img" aria-label="{{ if eq site.Language.Lang "en" }}Neural network with two hidden layers{{ else }}含两个隐藏层的神经网络{{ end }}">
+  {{- $layers := slice (slice 27 53 79) (slice 17 41 65 89) (slice 17 41 65 89) (slice 40 66) }}
+  <g stroke="currentColor" stroke-width="1">
+  {{- range $i, $layer := first 3 $layers }}
+    {{- $x := add 17 (mul 42 $i) }}
+    {{- range $j, $from := $layer }}{{ range $k, $to := index $layers (add $i 1) }}
+      <line x1="{{ $x }}" y1="{{ $from }}" x2="{{ add $x 42 }}" y2="{{ $to }}" opacity="{{ if eq $j $k }}.57{{ else }}.23{{ end }}"/>
+    {{- end }}{{ end }}
+  {{- end }}
+  </g>
+  {{- range $i, $layer := $layers }}
+    {{- $x := add 17 (mul 42 $i) }}
+    {{- range $layer }}
+    <circle cx="{{ $x }}" cy="{{ . }}" r="6.1" fill="var(--paper)" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="{{ $x }}" cy="{{ . }}" r="4" fill="currentColor" opacity="{{ index (slice ".14" ".44" ".69" "1") $i }}"/>
+    {{- end }}
+  {{- end }}
+</svg>

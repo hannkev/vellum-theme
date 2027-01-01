@@ -1,0 +1,2 @@
+{{ $p := index hugo.Data.profile .Lang }}
+<a class="item" href="{{ .RelPermalink }}"><time{{ if not .Params.sample }} datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" title="{{ .Date.Format "2006-01-02 15:04 MST" }}"{{ end }}>{{ if .Params.sample }}{{ if eq .Lang "en" }}Sample{{ else }}示例{{ end }}{{ else }}{{ .Date.Format "2006.01.02" }}{{ end }}</time><div><span>{{ .Title }}</span><small>{{ .Description }}</small></div><small>{{ index $p.categories .Params.category }}</small></a>

@@ -1,0 +1,23 @@
+{
+  "org": "Example University",
+  "major": "Example Major",
+  "tagline": [
+    "Welcome to the Vellum demo.",
+    "Pick a page to explore the writing styles."
+  ],
+  "about": "Vellum is a Hugo template for writing in Chinese and English. Use this space for a short introduction and links to your work.",
+  "projects": [
+    {
+      "kind": "Series",
+      "name": "Style guide",
+      "description": "Headings, images, charts, math and code.",
+      "url": "series/showcase/"
+    }
+  ],
+  "categories": {
+    "tech": "Tech",
+    "study": "Study",
+    "journal": "Journal"
+  },
+  "location": "Example City"
+}

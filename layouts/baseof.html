@@ -1,0 +1,57 @@
+{{- $en := eq .Lang "en" -}}
+{{- $root := site.Home.RelPermalink -}}
+{{- $name := cond $en site.Params.nameen site.Params.namezh -}}
+<!doctype html>
+<html lang="{{ .Lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{ .Title }}{{ if not .IsHome }} · {{ $name }}{{ end }}</title>
+<meta name="description" content="{{ .Description | default (index hugo.Data.profile .Lang).about }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">{{ end }}
+<link rel="alternate" type="application/rss+xml" href="{{ $root }}index.xml">
+<script>
+try {
+  const mode=localStorage.getItem('dh.theme')
+  document.documentElement.classList.toggle('night',mode?mode==='dark':matchMedia('(prefers-color-scheme:dark)').matches)
+} catch {}
+</script>
+{{ $css := slice (resources.Get "css/site.css") (resources.Get "css/production.css") | resources.Concat "css/vellum.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ $script := resources.Get "js/site.js" | fingerprint }}<script defer src="{{ $script.RelPermalink }}"></script>
+</head>
+<body id="top" data-root="{{ $root }}" data-kind="{{ if .IsHome }}home{{ else if eq .Layout "academic" }}academic{{ else }}writing{{ end }}">
+<header{{ if not .IsHome }} class="reading"{{ end }}><div id="progress"></div>
+<div class="bar wrap">
+<a class="brand" href="{{ $root }}">{{ site.Params.brand }}<em aria-hidden="true">.</em></a>
+<nav>{{ partial "nav.html" . }}</nav>
+<div class="tools">
+{{ partial "author-home.html" (dict "en" $en) }}
+{{ range .Translations }}<a id="language" hreflang="{{ .Lang }}" lang="{{ .Lang }}" href="{{ .RelPermalink }}">{{ if $en }}中{{ else }}EN{{ end }}</a>{{ end }}
+<button id="mode" aria-label="{{ if $en }}Toggle theme{{ else }}切换明暗{{ end }}"><svg viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg></button>
+<button id="toggle" aria-expanded="false" aria-controls="sheet" aria-label="{{ if $en }}Menu{{ else }}菜单{{ end }}"><i></i><i></i></button>
+</div></div>
+<div id="sheet" inert><div class="sheetclip"><div class="sheetbody wrap">
+<div class="mobile">{{ partial "nav.html" . }}</div>
+<div class="searchbar" role="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+<input id="query" type="search" autocomplete="off" maxlength="140" role="combobox" aria-label="{{ if $en }}Search{{ else }}搜索{{ end }}" placeholder="{{ if $en }}Search this site{{ else }}搜索文章、项目和学术主页{{ end }}" aria-controls="matches" aria-expanded="false" aria-autocomplete="list">
+<button id="clear-query" hidden aria-label="{{ if $en }}Clear{{ else }}清空{{ end }}">×</button></div>
+<div class="extra"><div><small>{{ if $en }}Topics{{ else }}按主题读{{ end }}</small>
+{{ $p := index hugo.Data.profile .Lang }}{{ range slice "tech" "study" "journal" }}{{ if where (partial "posts.html" $) "Params.category" . }}<a href="{{ $root }}posts/?category={{ . }}">{{ index $p.categories . }}</a>{{ end }}{{ end }}
+</div><div><small>{{ if $en }}Browse{{ else }}查找内容{{ end }}</small><a href="{{ $root }}posts/">{{ if $en }}All writing{{ else }}全部文章{{ end }}</a>{{ if where site.RegularPages "Section" "series" }}<a href="{{ $root }}series/">{{ if $en }}Series{{ else }}专题系列{{ end }}</a>{{ end }}<a href="{{ $root }}academic/">{{ if $en }}Academic profile{{ else }}学术主页{{ end }}</a></div>
+<div><small>{{ if $en }}Subscribe{{ else }}订阅更新{{ end }}</small>
+{{ with site.GetPage "/subscribe" }}<a href="{{ .RelPermalink }}">{{ if $en }}How to subscribe{{ else }}如何订阅{{ end }} →</a>{{ end }}
+{{ range hugo.Sites }}<a href="{{ .Home.RelPermalink }}index.xml">RSS · {{ .Language.Label }}</a>{{ end }}</div></div>
+<div id="matches" role="listbox" class="results" aria-live="polite" hidden></div>
+<button id="resetPrefs" hidden>{{ if $en }}Follow system theme and browser language{{ else }}恢复系统明暗与浏览器语言{{ end }}</button>
+</div></div></div>
+</header>
+<div id="shade"></div>
+{{ block "main" . }}{{ end }}
+<footer><div class="block"><span>© {{ site.Params.nameen }}</span>
+{{ if and .IsHome site.Params.credit }}<a class="credit" href="{{ site.Params.source }}" target="_blank" rel="noopener">{{ if $en }}{{ site.Params.crediten }}{{ else }}{{ site.Params.creditzh }}{{ end }} · {{ site.Params.credit }}</a>{{ end }}
+{{ partial "author-home.html" (dict "en" $en) }}
+{{ partial "source-repo.html" (dict "hero" false "en" $en) }}
+<a href="#top">{{ if $en }}Back to top{{ else }}回到顶部{{ end }} ↑</a></div></footer>
+</body></html>
