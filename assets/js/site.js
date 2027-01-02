@@ -227,7 +227,11 @@ for(const pre of all('.prose pre')){
  const r=document.createRange();r.selectNodeContents(code);getSelection().removeAllRanges();getSelection().addRange(r);copy.textContent=t('已选中','Selected')
  }setTimeout(()=>copy.textContent=t('复制','Copy'),1600)}
 }
-all('details nav a').forEach(a=>a.onclick=()=>a.closest('details').open=false)
+// Collapse before native fragment navigation so the browser uses the final heading position.
+all('details #TableOfContents a').forEach(a=>a.addEventListener('click',e=>{
+ if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ a.closest('details').open=false
+}))
 try{
  const state=JSON.parse(sessionStorage.getItem('vellum.switch'))
  sessionStorage.removeItem('vellum.switch')
