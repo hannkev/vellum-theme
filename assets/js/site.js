@@ -84,10 +84,21 @@ function search(){
  query.setAttribute('aria-expanded',String(!!term));query.removeAttribute('aria-activedescendant')
  if(!term)return
  if(!index){results.textContent=t('正在搜索…','Searching…');loadIndex();return}
- const matches=searchData().map(([href,title,kind,body])=>{
-  const pos=body.toLowerCase().indexOf(term)
-  return {href,title,kind,body,pos,rank:title.toLowerCase().includes(term)?0:kind.toLowerCase().includes(term)?1:pos!==-1?2:3}
- }).filter(a=>a.rank<3).sort((a,b)=>a.rank-b.rank)
+ const matches=searchData().map(([href,title,kind,description,text='',source=''])=>{
+  // Source-only matches link to the article but show its introduction.
+  let body=description||text,pos=body.toLowerCase().indexOf(term)
+  if(pos<0&&description){
+   pos=text.toLowerCase().indexOf(term)
+   if(pos>=0)body=text
+  }
+  let rank
+  if(title.toLowerCase().includes(term))rank=0
+  else if(kind.toLowerCase().includes(term))rank=1
+  else if(pos>=0)rank=2
+  else if(source.toLowerCase().includes(term))rank=3
+  else return
+  return {href,title,kind,body,pos,rank}
+ }).filter(Boolean).sort((a,b)=>a.rank-b.rank)
  const info=document.createElement('div');info.className='result-info'
  info.textContent=matches.length?t('找到 '+matches.length+' 项',matches.length+' result'+(matches.length===1?'':'s')):t('没有匹配的内容，试试更短的关键词。','No matches. Try a shorter keyword.')
  results.append(info)
@@ -97,7 +108,8 @@ function search(){
    const b=document.createElement('a');b.href=href;b.className='hit';b.id='hit-'+drawn++;b.setAttribute('role','option')
    b.innerHTML='<div><strong></strong><span class="kind"></span><small></small></div>'+arrow
    if(isExternal(b))b.querySelector('svg').classList.add('outbound-hit')
-   const start=Math.max(0,pos-(en?28:12)),end=Math.max(start+(en?130:68),pos+term.length)
+   const length=en?130:68
+   const start=Math.max(0,Math.min(pos-(en?28:12),body.length-length)),end=Math.max(start+length,pos+term.length)
    marked(b.querySelector('.kind'),kind,term);marked(b.querySelector('strong'),title,term)
    marked(b.querySelector('small'),(start?'…':'')+body.slice(start,end)+(body.length>end?'…':''),term)
    results.append(b)

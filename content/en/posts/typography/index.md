@@ -1,7 +1,7 @@
 {
   "title": "Headings and text",
   "description": "Heading levels, contents, emphasis, quotations and lists.",
-  "date": "2026-03-04T10:00:00+08:00",
+  "date": "2026-03-01T10:00:00+08:00",
   "category": "journal",
   "collection": "showcase",
   "part": 1

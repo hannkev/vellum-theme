@@ -1,0 +1,17 @@
+{{- /* Keep the configured order, then include new labels by key. Ignore empty categories. */ -}}
+{{- $labels := (index hugo.Data.profile .Lang).categories -}}
+{{- $keys := site.Params.categoryOrder | default slice -}}
+{{- range $key, $_ := $labels -}}
+  {{- $keys = $keys | append $key -}}
+{{- end -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $visible := slice -}}
+{{- range uniq $keys -}}
+  {{- $key := . -}}
+  {{- with index $labels $key -}}
+    {{- if where $posts "Params.category" $key -}}
+      {{- $visible = $visible | append (dict "key" $key "label" .) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $visible -}}

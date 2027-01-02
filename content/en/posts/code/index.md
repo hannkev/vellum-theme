@@ -1,7 +1,7 @@
 {
   "title": "Code blocks",
   "description": "Inline code, syntax highlighting, copy controls and plain text output.",
-  "date": "2026-03-01T10:00:00+08:00",
+  "date": "2026-03-04T10:00:00+08:00",
   "category": "tech",
   "collection": "showcase",
   "part": 4

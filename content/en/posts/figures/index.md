@@ -1,7 +1,7 @@
 {
   "title": "Images and charts",
   "description": "Post images, captions, a bar chart and table alignment.",
-  "date": "2026-03-03T10:00:00+08:00",
+  "date": "2026-03-02T10:00:00+08:00",
   "category": "study",
   "collection": "showcase",
   "part": 2

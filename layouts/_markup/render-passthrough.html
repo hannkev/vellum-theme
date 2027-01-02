@@ -1,3 +1,4 @@
 {{- $block := eq .Type "block" -}}
-{{- $math := transform.ToMath .Inner (dict "displayMode" $block "output" "mathml") -}}
-{{- if $block }}<div class="equation">{{ $math }}</div>{{ else }}{{ $math }}{{ end -}}
+{{- $math := transform.ToMath .Inner (dict "displayMode" $block "output" "htmlAndMathml") -}}
+{{- /* Mark the end of nested inline spans for the search index. */ -}}
+{{- if $block }}<div class="equation">{{ $math }}</div>{{ else }}{{ $math }}{{ "<!--/math-->" | safeHTML }}{{ end -}}

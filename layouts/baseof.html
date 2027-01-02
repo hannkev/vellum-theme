@@ -18,6 +18,11 @@ try {
   document.documentElement.classList.toggle('night',mode?mode==='dark':matchMedia('(prefers-color-scheme:dark)').matches)
 } catch {}
 </script>
+{{ if and .IsPage (in .Content `class="katex"`) }}
+  {{ range resources.Match "katex/fonts/*.woff2" }}{{ .Publish }}{{ end }}
+  {{ (resources.Get "katex/LICENSE.txt").Publish }}
+  {{ with resources.Get "katex/katex.min.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+{{ end }}
 {{ $css := slice (resources.Get "css/site.css") (resources.Get "css/production.css") | resources.Concat "css/vellum.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{ $script := resources.Get "js/site.js" | fingerprint }}<script defer src="{{ $script.RelPermalink }}"></script>
@@ -39,7 +44,7 @@ try {
 <input id="query" type="search" autocomplete="off" maxlength="140" role="combobox" aria-label="{{ if $en }}Search{{ else }}搜索{{ end }}" placeholder="{{ if $en }}Search this site{{ else }}搜索文章、项目和学术主页{{ end }}" aria-controls="matches" aria-expanded="false" aria-autocomplete="list">
 <button id="clear-query" hidden aria-label="{{ if $en }}Clear{{ else }}清空{{ end }}">×</button></div>
 <div class="extra"><div><small>{{ if $en }}Topics{{ else }}按主题读{{ end }}</small>
-{{ $p := index hugo.Data.profile .Lang }}{{ range slice "tech" "study" "journal" }}{{ if where (partial "posts.html" $) "Params.category" . }}<a href="{{ $root }}posts/?category={{ . }}">{{ index $p.categories . }}</a>{{ end }}{{ end }}
+{{ range partialCached "categories.html" . .Lang }}<a href="{{ $root }}posts/?category={{ .key }}">{{ .label }}</a>{{ end }}
 </div><div><small>{{ if $en }}Browse{{ else }}查找内容{{ end }}</small><a href="{{ $root }}posts/">{{ if $en }}All writing{{ else }}全部文章{{ end }}</a>{{ if where site.RegularPages "Section" "series" }}<a href="{{ $root }}series/">{{ if $en }}Series{{ else }}专题系列{{ end }}</a>{{ end }}<a href="{{ $root }}academic/">{{ if $en }}Academic profile{{ else }}学术主页{{ end }}</a></div>
 <div><small>{{ if $en }}Subscribe{{ else }}订阅更新{{ end }}</small>
 {{ with site.GetPage "/subscribe" }}<a href="{{ .RelPermalink }}">{{ if $en }}How to subscribe{{ else }}如何订阅{{ end }} →</a>{{ end }}

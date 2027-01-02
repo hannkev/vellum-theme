@@ -1,7 +1,7 @@
 {
   "title": "标题与正文",
   "description": "分级标题、目录、文字强调、引用和列表。",
-  "date": "2026-03-04T10:00:00+08:00",
+  "date": "2026-03-01T10:00:00+08:00",
   "category": "journal",
   "collection": "showcase",
   "part": 1

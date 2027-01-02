@@ -1,7 +1,7 @@
 {
   "title": "数学公式",
   "description": "行内公式、分式、根号、求和与矩阵。",
-  "date": "2026-03-02T10:00:00+08:00",
+  "date": "2026-03-03T10:00:00+08:00",
   "category": "study",
   "collection": "showcase",
   "part": 3,

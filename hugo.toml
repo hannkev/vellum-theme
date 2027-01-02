@@ -34,6 +34,7 @@ enableRobotsTXT = true
   cv = "files/cv.pdf"
   homeCount = 5
   perPage = 10
+  categoryOrder = ["tech", "study", "journal"]
   wallpaper = "images/coast.svg"
   credit = ""
   source = ""

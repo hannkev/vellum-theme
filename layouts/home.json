@@ -2,11 +2,19 @@
 {{- $p := index hugo.Data.profile .Lang -}}
 {{- range site.RegularPages -}}
 {{- $kind := cond (eq .Lang "en") "Page" "页面" -}}
-{{- if eq .Section "posts" }}{{ $kind = index $p.categories .Params.category }}{{ end -}}
+{{- if eq .Section "posts" }}{{ $kind = index $p.categories .Params.category | default .Params.category | default $kind }}{{ end -}}
 {{ if eq .Section "series" }}{{ $kind = cond (eq .Lang "en") "Series" "专题" }}{{ end -}}
-{{- $text := printf "%s %s" .Description .Plain -}}
+{{- /* Index TeX and markup examples separately so they never crowd out the prose. */ -}}
+{{- $examples := `(?s)<pre\b[^>]*>\s*<code\b[^>]*data-lang="(?:md|markdown|latex|tex)"[^>]*>.*?</pre>` -}}
+{{- $matches := findRE (printf "%s|%s" $examples `(?s)<annotation\b[^>]*>.*?</annotation>`) .Content -}}
+{{- $source := delimit $matches " " | plainify | htmlUnescape -}}
+{{- $html := replaceRE $examples " " .Content -}}
+{{- $html = replaceRE `(?s)<div class="equation">.*?</div>` " " $html -}}
+{{- $html = replaceRE `(?s)<span class="katex">.*?<!--/math-->` (cond (eq .Lang "en") "[formula]" "[公式]") $html -}}
+{{- $text := $html | plainify | htmlUnescape -}}
 {{- if eq .Layout "academic" }}{{ $text = printf "%s %s %s %s" $text (.Params.interests | default "") (delimit (.Params.education | default slice) " ") (site.Params.email | default "") }}{{ $text = printf "%s %s %s %s" $text ($p.org | default "") ($p.major | default "") ($p.location | default "") }}{{ with .Params.teaching }}{{ $text = printf "%s %s %s" $text .title .description }}{{ end }}{{ range .Params.projects }}{{ $text = printf "%s %s %s" $text .title .description }}{{ end }}{{ end -}}
-{{- $records = $records | append (dict "entry" (slice .RelPermalink .Title $kind $text)) -}}
+{{- $text = replaceRE `\s+` " " $text | strings.TrimSpace -}}
+{{- $records = $records | append (dict "entry" (slice .RelPermalink .Title $kind .Description $text $source)) -}}
 {{- end -}}
 {{- range $p.projects }}
 {{- $link := .url }}{{ if not (hasPrefix .url "https://") }}{{ $link = printf "%s%s" site.Home.RelPermalink .url }}{{ end }}

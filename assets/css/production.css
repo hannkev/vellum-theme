@@ -54,12 +54,14 @@ footer .credit{max-width:72%;text-align:center;overflow-wrap:anywhere}
 .prose figure img[src$=".svg"]{margin:0 auto;background:var(--fog);color-scheme:light}
 .night .prose figure img[src$=".svg"]{color-scheme:dark}
 .prose figure:has(img) figcaption{margin-top:10px}
+.prose .katex{letter-spacing:normal;text-rendering:auto}
+.prose .equation{margin:1.25em 0;padding:.65em 0;color:var(--ink)}
+.equation>.katex-display{margin:0;padding:.5em 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.equation>.katex-display>.katex{width:max-content;min-width:100%;font-size:1.14em}
 .prose.numbered{counter-reset:equation}
 .numbered .equation{counter-increment:equation;display:grid;grid-template-columns:2.1em minmax(0,1fr) 2.1em;align-items:center}
-.numbered .equation>.katex{grid-column:2;overflow-x:auto;padding:.35em 0;scrollbar-width:thin}
+.numbered .equation>.katex-display{grid-column:2}
 .numbered .equation::after{content:"(" counter(equation) ")";justify-self:end;font: .94em var(--roman);color:var(--sub)}
-.prose .equation{margin:1.25em 0;padding:1em 0;overflow-x:auto;color:var(--ink)}
-.equation math{width:max-content;min-width:100%;font-size:1.14em}
 .subscription h1{margin-bottom:1em}
 .feed-box{margin:1em 0;padding:16px 20px;background:var(--fog);border:1px solid var(--line);border-radius:16px}
 .feed-tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:16px}

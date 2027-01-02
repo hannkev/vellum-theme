@@ -42,20 +42,22 @@ Give each post its own directory. For example, create `content/en/posts/hello/in
   "title": "My first post",
   "date": "2026-03-06T09:30:00+08:00",
   "category": "journal",
-  "description": "A short summary for the post list and RSS."
+  "description": "A short summary for the home page, search and RSS."
 }
 
 Start writing here.
 ~~~
 
 - **Translations.** Place the Chinese edition at `content/zh/posts/hello/index.md`. Matching relative paths pair translations. Posts can also appear in one language only.
-- **Publishing.** Choose `tech`, `study` or `journal` for `category`. Posts appear newest first by `date`. Use `"draft": true` and preview with `hugo server -D`. Set `"sample": true` to publish a sample without including it in RSS.
+- **Categories.** Add the same key to `categories` in the [English](data/profile/en.json) and [Chinese](data/profile/zh.json) profiles, for example `"travel": "Travel"` and `"travel": "旅行"`. Set `"category": "travel"` on the post. The home page, archive and search menu only show categories with posts in the current language.
+- **Category order.** Set `categoryOrder` under `[params]` in [hugo.toml](hugo.toml). Unlisted categories follow in alphabetical order by key.
+- **Publishing.** Posts appear newest first by `date`. Use `"draft": true` and preview with `hugo server -D`. Set `"sample": true` to publish a sample without including it in RSS.
 - **Series.** Create `series/<slug>.md` under the language directory. Set each post’s `collection` to that slug and number the posts with `part`, starting at 1.
 - **Formatting.** Place images beside `index.md` and reference them by filename. Set `"numberEquations": true` to number display equations.
 
 ## Architecture
 
-Hugo builds static HTML from Markdown, profile data and Go templates. Syntax highlighting and MathML rendering happen at build time. Each language has a [search index](layouts/home.json) and an [RSS feed](layouts/home.rss.xml). [Vanilla JavaScript](assets/js/site.js) handles search, filtering and reading position in the browser.
+Hugo builds static HTML from Markdown, profile data and Go templates. It highlights code and typesets equations at build time, retaining MathML for assistive technology. Only articles with math load the local KaTeX styles and fonts. Each language has a [search index](layouts/home.json) and an [RSS feed](layouts/home.rss.xml). [Vanilla JavaScript](assets/js/site.js) handles search, filtering and reading position in the browser.
 
 ~~~text
 vellum-theme/
@@ -64,11 +66,11 @@ vellum-theme/
 ├── content/
 │   ├── zh/              # Chinese pages, posts and series
 │   └── en/              # English pages, posts and series
-├── data/profile/        # Localized bios, affiliations and projects
+├── data/profile/        # Localized bios, affiliations, projects and category labels
 ├── layouts/             # Page templates, feeds and search indexes
 │   ├── _markup/         # Image, table and math render hooks
 │   └── _partials/       # Shared components
-├── assets/              # CSS and vanilla JavaScript
+├── assets/              # Styles, scripts and KaTeX math fonts
 ├── static/              # Public images and attachments
 ├── docs/images/         # README screenshots only
 ├── tools/sync.mjs       # Optional theme sync utility
@@ -89,10 +91,10 @@ hugo --environment production --panicOnWarning --minify
 
 - **Comments.** Enable Discussions on a public repository and install [giscus](https://giscus.app/). Copy `repo`, `repoID`, `category` and `categoryID` into `[params.giscus]` and set `enabled = true`. Comments appear only in production builds. Matching post directory names share a discussion. Set `discussionKey` to choose a thread or `"comments": false` to disable comments for a post.
 - **Author and source links.** Under `[params]`, set `authorHome` to show the author’s site in the top right of the header and `sourceRepo` to show the source repository on the home page cover. Both links also appear in the footer. The English edition appends `/en/` to the author’s URL. Both settings default to empty. Only the official demo fills them in automatically at build time.
-- **Theme sync.** If you maintain a separate site, run `node tools/sync.mjs ../my-site` with its directory to compare files. Add `--apply` to copy new or changed files from `assets/` and `layouts/`, overwriting matching files in the destination.
+- **Theme sync.** From the template root, run `node tools/sync.mjs ../my-site` with the destination site’s path. Review the differences, then add `--apply` to copy new or changed files from the template’s `assets/` and `layouts/`. Matching files are overwritten. Destination-only files, configuration and content are preserved.
 
 ## License
 
-Vellum uses the [MIT License](LICENSE). Retain the copyright and license notices when redistributing the template or a substantial part of it.
+Vellum uses the [MIT License](LICENSE). Retain the copyright and license notices when redistributing the template or a substantial part of it. The bundled [KaTeX stylesheet and fonts](assets/katex/LICENSE.txt) use the MIT License and SIL OFL 1.1, respectively.
 
 Created by [Du Han](https://hannkev.github.io/en/)

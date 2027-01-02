@@ -1,7 +1,7 @@
 {
   "title": "图片与图表",
   "description": "随文配图、图注、柱状图和表格对齐。",
-  "date": "2026-03-03T10:00:00+08:00",
+  "date": "2026-03-02T10:00:00+08:00",
   "category": "study",
   "collection": "showcase",
   "part": 2
