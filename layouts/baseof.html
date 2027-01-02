@@ -9,6 +9,7 @@
 <title>{{ .Title }}{{ if not .IsHome }} · {{ $name }}{{ end }}</title>
 <meta name="description" content="{{ .Description | default (index hugo.Data.profile .Lang).about }}">
 <link rel="canonical" href="{{ .Permalink }}">
+{{ if fileExists "static/favicon.svg" }}<link rel="icon" type="image/svg+xml" sizes="any" href="{{ "favicon.svg" | relURL }}">{{ end }}
 {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">{{ end }}
 <link rel="alternate" type="application/rss+xml" href="{{ $root }}index.xml">
 <script>
